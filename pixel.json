@@ -1,0 +1,17 @@
+{
+  "projects": [
+    { "repo": "Fleet-Control-production/KekeVest", "name": "KekeVest", "url": "https://kekevest.com",
+      "description": "Lease-to-own fleet platform for keke riders: ledger, payouts, live map" },
+    { "repo": "Austin-Deccentric/VoiceDesk", "name": "VoiceDesk",
+      "description": "Voice-note inbox for small businesses, with human-approved AI replies" },
+    { "repo": "Austin-Deccentric/naijastay", "name": "NaijaStay",
+      "description": "Hotel booking API that can't double-book a room: row locks and Redis holds" },
+    { "repo": "Austin-Deccentric/clinic-app", "name": "Clinic app",
+      "description": "FastAPI + React booking app built to an OpenAPI contract, 72 contract tests" }
+  ],
+  "about": [
+    "Pipelines that are safe to retry: idempotent webhooks, resumable jobs, no double charges",
+    "Concurrency done right: row locks and SKIP LOCKED queues instead of hoping",
+    "AI that works in Nigerian languages, with a person still making the call"
+  ]
+}

@@ -1,0 +1,36 @@
+name: Pixel Studio
+
+on:
+  schedule:
+    - cron: "17 */3 * * *" # every 3 hours, so the room's window follows the weather
+  workflow_dispatch: # "Run workflow" button
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch GitHub stats (public + private)
+        run: node scripts/fetch.mjs
+        env:
+          GH_TOKEN: ${{ secrets.WRAPPED_TOKEN }}
+          WRAPPED_TZ: Africa/Lagos
+          WRAPPED_OUT: ${{ runner.temp }}/data.json # kept out of the repo: it lists private repo names
+      - name: Draw pixel images
+        run: node scripts/pixel.mjs
+        env:
+          WRAPPED_OUT: ${{ runner.temp }}/data.json
+          PIXEL_DIR: dist
+          WRAPPED_LAT: "6.44" # Enugu, for the window's weather
+          WRAPPED_LON: "7.50"
+      - uses: crazy-max/ghaction-github-pages@v3
+        with:
+          target_branch: pixel
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
